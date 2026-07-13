@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Gym Suite - All in One Planner</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" href="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3cb_fe0f/512.png" type="image/png">
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 text-slate-800">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center bg-white p-6 rounded-2xl shadow-sm gap-4">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl font-extrabold text-slate-900 flex items-center justify-center md:justify-start gap-2">
+                    💪 Mega Gym Workout Suite
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">Aplikasi asisten gym lengkap: Jadwal, Timer, Rekor, dan Kalkulator Kalori.</p>
+            </div>
+            <div class="flex flex-col gap-1 w-full md:w-auto">
+                <label class="text-xs font-bold text-slate-400 uppercase">Pilih Hari Latihan</label>
+                <select id="selectHari" class="w-full md:w-48 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="Senin">Senin</option>
+                    <option value="Selasa">Selasa</option>
+                    <option value="Rabu">Rabu</option>
+                    <option value="Kamis">Kamis</option>
+                    <option value="Jumat">Jumat</option>
+                    <option value="Sabtu">Sabtu</option>
+                    <option value="Minggu">Minggu</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 rounded-2xl shadow-md text-white space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider opacity-75">Fokus Latihan Hari <span id="hariTitle">Senin</span></p>
+                    <h2 id="fokusLatihanText" class="text-2xl font-bold mt-1">Rest Day (Istirahat)</h2>
+                </div>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <input type="text" id="inputFokus" placeholder="Ubah fokus (cth: Chest Day)" 
+                        class="w-full sm:w-auto px-3 py-1.5 bg-white/20 border border-white/20 rounded-xl placeholder-white/60 text-sm focus:outline-none focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 transition">
+                    <button id="btnSimpanFokus" class="bg-white text-blue-600 px-4 py-1.5 rounded-xl font-semibold text-sm hover:bg-slate-100 transition whitespace-nowrap">
+                        Update
+                    </button>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <div class="flex justify-between text-xs font-semibold opacity-90">
+                    <span>Progress Latihan Hari Ini</span>
+                    <span id="progressText">0% Selesai</span>
+                </div>
+                <div class="w-full bg-white/20 h-3 rounded-full overflow-hidden">
+                    <div id="progressBar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm space-y-4">
+                    <h3 class="text-md font-bold text-slate-700 border-b pb-2">➕ Tambah Gerakan</h3>
+                    <form id="gymForm" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Nama Gerakan</label>
+                            <input type="text" id="namaLatihan" placeholder="Cth: Bench Press / Squat" required
+                                class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Target Set</label>
+                                <input type="number" id="targetSet" placeholder="4" required min="1"
+                                    class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Reps</label>
+                                <input type="text" id="targetReps" placeholder="12" required
+                                    class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Beban Awal (Opsional)</label>
+                            <input type="text" id="bebanLatihan" placeholder="Cth: 20 Kg"
+                                class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-xl transition text-sm">
+                            Masukkan ke Jadwal
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center space-y-4">
+                    <h3 class="text-md font-bold text-slate-700 border-b pb-2 text-left">⏱️ Timer Istirahat (Rest)</h3>
+                    <div id="timerDisplay" class="text-4xl font-mono font-bold text-slate-800">01:30</div>
+                    <div class="flex justify-center gap-2">
+                        <button onclick="setTimerPreset(60)" class="text-xs bg-slate-100 hover:bg-slate-200 py-1 px-2 rounded-lg font-medium">1 Min</button>
+                        <button onclick="setTimerPreset(90)" class="text-xs bg-slate-100 hover:bg-slate-200 py-1 px-2 rounded-lg font-medium">1.5 Min</button>
+                        <button onclick="setTimerPreset(120)" class="text-xs bg-slate-100 hover:bg-slate-200 py-1 px-2 rounded-lg font-medium">2 Min</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                        <button id="btnStartTimer" onclick="toggleTimer()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm py-2 rounded-xl font-medium transition">Mulai</button>
+                        <button onclick="resetTimer()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm py-2 rounded-xl font-medium transition">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm space-y-4 h-fit">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <h3 class="text-md font-bold text-slate-700">📋 Daftar Latihan Hari Ini</h3>
+                    <button id="clearHariBtn" class="text-xs text-red-500 hover:underline">Hapus Semua</button>
+                </div>
+                <div id="gymListContainer" class="space-y-2">
+                    </div>
+                <div id="gymEmptyState" class="text-center py-12 text-slate-400 text-sm hidden">
+                    🧘 Tidak ada jadwal gerakan hari ini.
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm space-y-4">
+                    <h3 class="text-md font-bold text-slate-700 border-b pb-2">🏆 Rekor Beban Terberat (PR)</h3>
+                    <form id="prForm" class="flex gap-2">
+                        <input type="text" id="prNama" placeholder="Gerakan (Cth: Deadlift)" required class="w-1/2 px-2 py-1.5 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="prBeban" placeholder="Beban (Cth: 80kg)" required class="w-1/3 px-2 py-1.5 border border-slate-200 rounded-xl text-xs">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold">+</button>
+                    </form>
+                    <ul id="prList" class="text-xs divide-y space-y-1 max-h-40 overflow-y-auto">
+                        </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm space-y-3">
+                    <h3 class="text-md font-bold text-slate-700 border-b pb-2">🧮 Kalkulator Kalori Harian</h3>
+                    <div class="space-y-2 text-xs">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="calcBB" placeholder="Berat (Kg)" class="p-2 border border-slate-200 rounded-xl">
+                            <input type="number" id="calcTB" placeholder="Tinggi (Cm)" class="p-2 border border-slate-200 rounded-xl">
+                        </div>
+                        <input type="number" id="calcUsia" placeholder="Usia (Tahun)" class="w-full p-2 border border-slate-200 rounded-xl">
+                        <button onclick="hitungKalori()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2 rounded-xl text-xs transition">
+                            Hitung Kalori Tubuh
+                        </button>
+                    </div>
+                    <div id="calcResult" class="hidden bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs space-y-1">
+                        <p class="text-slate-500">Kebutuhan Kalori Pokok (BMR): <span id="resBMR" class="font-bold text-slate-800">0</span> kkal</p>
+                        <p class="text-slate-500">Estimasi Energi Harian (TDEE): <span id="resTDEE" class="font-bold text-blue-600">0</span> kkal</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // CORE APP MANAGEMENT
+        let databaseGym = JSON.parse(localStorage.getItem('mega_gym_db')) || { workouts: {}, rekor: [] };
+        let hariDipilih = "Senin";
+
+        const selectHari = document.getElementById('selectHari');
+        const hariTitle = document.getElementById('hariTitle');
+        const fokusLatihanText = document.getElementById('fokusLatihanText');
+        const gymForm = document.getElementById('gymForm');
+        const gymListContainer = document.getElementById('gymListContainer');
+        const gymEmptyState = document.getElementById('gymEmptyState');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        function saveDB() {
+            localStorage.setItem('mega_gym_db', JSON.stringify(databaseGym));
+        }
+
+        function updateGymUI() {
+            hariTitle.textContent = hariDipilih;
+            gymListContainer.innerHTML = '';
+
+            if (!databaseGym.workouts[hariDipilih]) {
+                databaseGym.workouts[hariDipilih] = { fokus: "Rest Day (Istirahat)", list: [] };
+            }
+
+            const current = databaseGym.workouts[hariDipilih];
+            fokusLatihanText.textContent = current.fokus;
+
+            let totalWorkouts = current.list.length;
+            let selesaiCount = 0;
+
+            if (totalWorkouts === 0) {
+                gymEmptyState.classList.remove('hidden');
+            } else {
+                gymEmptyState.classList.add('hidden');
+                current.list.forEach((w, index) => {
+                    if (w.selesai) selesaiCount++;
+                    
+                    const el = document.createElement('div');
+                    el.className = `flex justify-between items-center p-3 border rounded-xl ${w.selesai ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/50 border-slate-100'}`;
+                    el.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" ${w.selesai ? 'checked' : ''} onclick="toggleSelesai(${index})" class="w-4 h-4 text-blue-600 rounded cursor-pointer">
+                            <div>
+                                <h4 class="font-bold text-xs ${w.selesai ? 'line-through text-slate-400' : 'text-slate-800'}">${w.nama}</h4>
+                                <p class="text-[10px] text-slate-500">${w.set} Set × ${w.reps} Reps ${w.beban ? `| ⚖️ ${w.beban}` : ''}</p>
+                            </div>
+                        </div>
+                        <button onclick="hapusLatihan(${index})" class="text-slate-400 hover:text-red-500 transition text-xs">✕</button>
+                    `;
+                    gymListContainer.appendChild(el);
+                });
+            }
+
+            // Hitung & Render Progress Bar
+            let persen = totalWorkouts > 0 ? Math.round((selesaiCount / totalWorkouts) * 100) : 0;
+            progressBar.style.width = `${persen}%`;
+            progressText.textContent = `${persen}% Selesai`;
+            
+            renderPR();
+        }
+
+        selectHari.addEventListener('change', (e) => { hariDipilih = e.target.value; updateGymUI(); });
+        
+        document.getElementById('btnSimpanFokus').addEventListener('click', () => {
+            const infok = document.getElementById('inputFokus').value.trim();
+            if (infok) { databaseGym.workouts[hariDipilih].fokus = infok; saveDB(); updateGymUI(); document.getElementById('inputFokus').value = ''; }
+        });
+
+        gymForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            databaseGym.workouts[hariDipilih].list.push({
+                nama: document.getElementById('namaLatihan').value,
+                set: document.getElementById('targetSet').value,
+                reps: document.getElementById('targetReps').value,
+                beban: document.getElementById('bebanLatihan').value,
+                selesai: false
+            });
+            saveDB(); gymForm.reset(); updateGymUI();
+        });
+
+        window.toggleSelesai = function(index) { databaseGym.workouts[hariDipilih].list[index].selesai = !databaseGym.workouts[hariDipilih].list[index].selesai; saveDB(); updateGymUI(); };
+        window.hapusLatihan = function(index) { databaseGym.workouts[hariDipilih].list.splice(index, 1); saveDB(); updateGymUI(); };
+        document.getElementById('clearHariBtn').addEventListener('click', () => { if(confirm("Hapus latihan hari ini?")) { databaseGym.workouts[hariDipilih].list = []; saveDB(); updateGymUI(); } });
+
+
+        // FEATURE 1: REST TIMER SYSTEM
+        let timerInterval = null;
+        let waktuSisa = 90; // Default 1.5 Menit
+        const timerDisplay = document.getElementById('timerDisplay');
+        const btnStartTimer = document.getElementById('btnStartTimer');
+
+        function formatWaktu(detik) {
+            let m = String(Math.floor(detik / 60)).padStart(2, '0');
+            let s = String(detik % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function setTimerPreset(detik) { clearInterval(timerInterval); timerInterval = null; waktuSisa = detik; timerDisplay.textContent = formatWaktu(waktuSisa); btnStartTimer.textContent = "Mulai"; btnStartTimer.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-sm py-2 rounded-xl font-medium transition"; }
+        
+        function toggleTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval); timerInterval = null; btnStartTimer.textContent = "Lanjutkan"; btnStartTimer.className = "bg-blue-600 hover:bg-blue-700 text-white text-sm py-2 rounded-xl font-medium transition";
+            } else {
+                btnStartTimer.textContent = "Jeda (Pause)"; btnStartTimer.className = "bg-amber-500 hover:bg-amber-600 text-white text-sm py-2 rounded-xl font-medium transition";
+                timerInterval = setInterval(() => {
+                    waktuSisa--; timerDisplay.textContent = formatWaktu(waktuSisa);
+                    if (waktuSisa <= 0) {
+                        clearInterval(timerInterval); timerInterval = null;
+                        // Efek Bip Browser bawaan saat waktu habis
+                        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        const osc = audioCtx.createOscillator(); osc.connect(audioCtx.destination); osc.start(); osc.stop(0.3);
+                        alert("Waktu istirahat selesai! Mulai set berikutnya!");
+                        setTimerPreset(90);
+                    }
+                }, 1000);
+            }
+        }
+        function resetTimer() { setTimerPreset(90); }
+
+
+        // FEATURE 2: PERSONAL RECORD (PR) MANAGEMENT
+        const prForm = document.getElementById('prForm');
+        prForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            databaseGym.rekor.push({ nama: document.getElementById('prNama').value, beban: document.getElementById('prBeban').value });
+            saveDB(); prForm.reset(); renderPR();
+        });
+
+        function renderPR() {
+            const prList = document.getElementById('prList'); prList.innerHTML = '';
+            if (databaseGym.rekor.length === 0) prList.innerHTML = '<li class="text-slate-400 py-1 text-center">Belum ada rekor angkatan</li>';
+            databaseGym.rekor.forEach((r, idx) => {
+                const li = document.createElement('li'); li.className = "flex justify-between py-1.5 border-b border-slate-50 items-center font-medium";
+                li.innerHTML = `<span>🏋️‍♂️ ${r.nama}</span> <span class="bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-lg">${r.beban}</span> <button onclick="hapusPR(${idx})" class="text-slate-300 hover:text-red-500 ml-2">✕</button>`;
+                prList.appendChild(li);
+            });
+        }
+        window.hapusPR = function(idx) { databaseGym.rekor.splice(idx, 1); saveDB(); renderPR(); };
+
+
+        // FEATURE 3: BMR & TDEE FITNESS CALCULATOR
+        function hitungKalori() {
+            const bb = parseFloat(document.getElementById('calcBB').value);
+            const tb = parseFloat(document.getElementById('calcTB').value);
+            const usia = parseFloat(document.getElementById('calcUsia').value);
+
+            if (!bb || !tb || !usia) { alert("Isi semua kolom data tubuh!"); return; }
+
+            // Menggunakan Rumus Rumus Mifflin-St Jeor (Umum untuk Laki-laki Aktif)
+            let bmr = (10 * bb) + (6.25 * tb) - (5 * usia) + 5;
+            // Anggap aktivitas gym moderat (dikali faktor aktivitas 1.55)
+            let tdee = Math.round(bmr * 1.55);
+
+            document.getElementById('resBMR').textContent = Math.round(bmr);
+            document.getElementById('resTDEE').textContent = tdee;
+            document.getElementById('calcResult').classList.remove('hidden');
+        }
+
+        // Jalankan program utama saat startup
+        updateGymUI();
+    </script>
+</body>
+</html>
